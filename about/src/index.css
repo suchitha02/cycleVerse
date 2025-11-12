@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 214 14% 10%;
+    --foreground: 210 40% 98%;
+
+    --card: 217 19% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 217 19% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 207 89% 62%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 217 19% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 19% 18%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 207 89% 62%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 19% 20%;
+    --input: 217 19% 20%;
+    --ring: 207 89% 62%;
+
+    --radius: 0.75rem;
+
+    --cyan-glow: 174 62% 55%;
+    --purple-glow: 270 70% 65%;
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .text-glow-cyan {
+    text-shadow: 0 0 20px hsl(var(--cyan-glow) / 0.5);
+  }
+  
+  .text-glow-purple {
+    text-shadow: 0 0 20px hsl(var(--purple-glow) / 0.5);
+  }
+}
+
+/* Bicycle Loader Animations */
+.bike-loader .bike__body,
+.bike-loader .bike__front,
+.bike-loader .bike__handlebars,
+.bike-loader .bike__pedals,
+.bike-loader .bike__pedals-spin,
+.bike-loader .bike__seat,
+.bike-loader .bike__spokes,
+.bike-loader .bike__spokes-spin,
+.bike-loader .bike__tire {
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  stroke: hsl(var(--primary));
+  transition: var(--transition-smooth);
+}
+
+.bike-loader .bike__spokes,
+.bike-loader .bike__tire {
+  stroke: currentColor;
+}
+
+.bike-loader .bike__body {
+  animation-name: bikeBody;
+}
+.bike-loader .bike__front {
+  animation-name: bikeFront;
+}
+.bike-loader .bike__handlebars {
+  animation-name: bikeHandlebars;
+}
+.bike-loader .bike__pedals {
+  animation-name: bikePedals;
+}
+.bike-loader .bike__seat {
+  animation-name: bikeSeat;
+}
+.bike-loader .bike__spokes {
+  animation-name: bikeSpokes;
+}
+.bike-loader .bike__tire {
+  animation-name: bikeTire;
+}
+.bike-loader .bike__pedals-spin {
+  animation-name: bikePedalsSpin;
+}
+.bike-loader .bike__spokes-spin {
+  animation-name: bikeSpokesSpin;
+}
+
+@keyframes bikeBody {
+  from {
+    stroke-dashoffset: 79;
+  }
+  33%,
+  67% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -79;
+  }
+}
+@keyframes bikeFront {
+  from {
+    stroke-dashoffset: 19;
+  }
+  33%,
+  67% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -19;
+  }
+}
+@keyframes bikeHandlebars {
+  from {
+    stroke-dashoffset: 10;
+  }
+  33%,
+  67% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+@keyframes bikePedals {
+  from {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: -25.133;
+  }
+  33%,
+  67% {
+    animation-timing-function: ease-out;
+    stroke-dashoffset: -21.991;
+  }
+  to {
+    stroke-dashoffset: -25.133;
+  }
+}
+@keyframes bikeSeat {
+  from {
+    stroke-dashoffset: 5;
+  }
+  33%,
+  67% {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -5;
+  }
+}
+@keyframes bikeSpokes {
+  from {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: -31.416;
+  }
+  33%,
+  67% {
+    animation-timing-function: ease-out;
+    stroke-dashoffset: -23.562;
+  }
+  to {
+    stroke-dashoffset: -31.416;
+  }
+}
+@keyframes bikeTire {
+  from {
+    animation-timing-function: ease-in;
+    stroke-dashoffset: 56.549;
+  }
+  33%,
+  67% {
+    animation-timing-function: ease-out;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -56.549;
+  }
+}
+@keyframes bikePedalsSpin {
+  from {
+    transform: rotate(0.1875turn);
+  }
+  to {
+    transform: rotate(3.1875turn);
+  }
+}
+@keyframes bikeSpokesSpin {
+  from {
+    transform: rotate(0turn);
+  }
+  to {
+    transform: rotate(3turn);
+  }
+}

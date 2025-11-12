@@ -1,0 +1,26 @@
+module.exports = {
+  testEnvironment: "node",
+  testMatch: [
+    "**/tests/**/*.test.js",
+    "**/__tests__/**/*.js",
+    "**/?(*.)+(spec|test).js",
+  ],
+  collectCoverageFrom: [
+    "services/**/*.js",
+    "controllers/**/*.js",
+    "models/**/*.js",
+    "utils/**/*.js",
+    "!**/node_modules/**",
+    "!**/tests/**",
+    "!**/coverage/**",
+  ],
+  coverageDirectory: "coverage",
+  coverageReporters: ["text", "lcov", "html"],
+  setupFilesAfterEnv: ["<rootDir>/tests/setup.js"],
+  testTimeout: 30000,
+  verbose: true,
+  forceExit: true,
+  clearMocks: true,
+  resetMocks: true,
+  restoreMocks: true,
+};

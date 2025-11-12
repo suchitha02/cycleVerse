@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bike Project - Navigation Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1a1d29 0%, #16181f 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            opacity: 0.8;
+        }
+        
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .page-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .page-card:hover {
+            transform: translateY(-5px);
+            border-color: #3498db;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.2);
+        }
+        
+        .page-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #3498db;
+        }
+        
+        .page-card p {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .page-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-ready {
+            background: rgba(46, 204, 113, 0.2);
+            color: #2ecc71;
+        }
+        
+        .status-setup {
+            background: rgba(241, 196, 15, 0.2);
+            color: #f1c40f;
+        }
+        
+        .instructions {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .instructions h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚴‍♂️ Bike Project Hub</h1>
+        <p class="subtitle">Access all bike-related pages and applications from here</p>
+        
+        <div class="pages-grid">
+            <a href="home_page_main/index.html" class="page-card">
+                <h3>🏠 Main Home Page</h3>
+                <p>Complete bike website with hero section, cycle animation, and features showcase. Includes navigation to 2D/3D preview.</p>
+                <span class="page-status status-ready">✅ Ready</span>
+            </a>
+            
+            <a href="cycle_animation/index.html" class="page-card">
+                <h3>⚙️ Cycle Animation</h3>
+                <p>Interactive bike configurator with CycleVerse branding. Configure wheels and see animations.</p>
+                <span class="page-status status-ready">✅ Ready</span>
+            </a>
+            
+            <a href="bike_in_loop/index.html" class="page-card">
+                <h3>🔄 Bike in Loop</h3>
+                <p>Animated bike loop demonstration with smooth cycling animations.</p>
+                <span class="page-status status-ready">✅ Ready</span>
+            </a>
+            
+            <a href="2D_preview/client/public/index.html" class="page-card">
+                <h3>🎨 2D Preview (Static)</h3>
+                <p>2D bike customization interface (static version). For full functionality, run the React app.</p>
+                <span class="page-status status-setup">⚠️ Limited</span>
+            </a>
+            
+            <a href="3D_preview/index.html" class="page-card">
+                <h3>🌐 3D Preview</h3>
+                <p>3D bike visualization and customization interface with Three.js.</p>
+                <span class="page-status status-ready">✅ Ready</span>
+            </a>
+            
+            <a href="home_page/index.html" class="page-card">
+                <h3>🏡 Alternative Home</h3>
+                <p>Alternative home page design (if exists).</p>
+                <span class="page-status status-ready">✅ Ready</span>
+            </a>
+        </div>
+        
+        <div class="instructions">
+            <h3>🚀 Getting Started</h3>
+            <ul>
+                <li><strong>Start Here:</strong> Click "Main Home Page" for the complete experience</li>
+                <li><strong>Quick Demo:</strong> Try "Cycle Animation" or "Bike in Loop" for immediate demos</li>
+                <li><strong>3D Experience:</strong> Click "3D Preview" for 3D bike visualization</li>
+                <li><strong>Full 2D Customization:</strong> Follow setup instructions in Main Home Page for complete 2D preview</li>
+            </ul>
+        </div>
+        
+        <div class="instructions">
+            <h3>🔧 For Full 2D Preview Functionality</h3>
+            <ul>
+                <li>Navigate to: <code>2D_preview/server</code> → Run: <code>npm install && npm start</code></li>
+                <li>Navigate to: <code>2D_preview/client</code> → Run: <code>npm install --legacy-peer-deps && npm start</code></li>
+                <li>Then access via: <code>http://localhost:3000</code></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

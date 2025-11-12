@@ -1,0 +1,2033 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600&family=Roboto+Condensed:wght@300;400;700&display=swap');
+
+/* === Design Tokens === */
+:root {
+    --background: 220 15% 8%;
+    --foreground: 220 10% 98%;
+    --card: 220 15% 8%;
+    --card-foreground: 220 10% 98%;
+    --primary: 220 90% 56%;
+    --primary-foreground: 220 10% 98%;
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 220 10% 98%;
+    --muted-foreground: 220 10% 65%;
+    --border: 220 15% 20%;
+    --gradient-primary: linear-gradient(135deg, hsl(220 90% 56%), hsl(220, 58%, 39%));
+    --gradient-mesh: linear-gradient(135deg, hsl(220 15% 10%) 0%, hsl(220 15% 8%) 100%);
+}
+
+/* === Base === */
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--gradient-mesh);
+    font-family: 'Inter', sans-serif;
+    color: hsl(var(--foreground));
+    overflow-x: hidden;
+}
+
+/* === Navbar === */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 25px 80px;
+    background: transparent;
+    border: none;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: hsl(var(--primary));
+}
+
+.navbar ul {
+    display: flex;
+    gap: 40px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 400;
+    cursor: pointer;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+    transition: color 0.3s;
+}
+
+.navbar ul li:hover {
+    color: hsl(var(--primary));
+}
+
+.test-btn {
+    font-family: 'Roboto Condensed', sans-serif;
+    background: none;
+    border: 1px solid hsl(var(--border));
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    color: hsl(var(--foreground));
+    transition: all 0.3s;
+}
+
+.test-btn:hover {
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+}
+
+/* === Hero Section === */
+.hero {
+    position: relative;
+    padding: 0px 60px 160px;
+    text-align: center;
+    overflow: visible;
+}
+
+/* === Tagline === */
+.tagline {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+    margin-bottom: 10px;
+    margin-left: -60%;
+}
+
+/* === Main Heading (SUPER RIDER) === */
+.super-text {
+    font-family: 'Anton', sans-serif;
+    font-size: 17vw;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 4px hsl(var(--primary));
+    line-height: 0.82;
+    transform: scaleY(1.25);
+    margin: 0;
+    padding: 40px 0;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+/* === Description & Buttons Wrapper === */
+.hero-content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: 10px;
+    position: relative;
+}
+
+.hero-text {
+    flex: 1;
+    text-align: left;
+    max-width: 550px;
+    margin-left: 8%;
+    z-index: 3;
+}
+
+.description {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.8;
+    color: hsl(var(--muted-foreground));
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.shop-btn {
+    background: hsl(var(--primary));
+    border: none;
+    padding: 12px 30px;
+    color: hsl(var(--primary-foreground));
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.shop-btn:hover {
+    background: hsl(var(--primary) / 0.9);
+    transform: translateY(-2px);
+}
+
+.build-btn {
+    background: hsl(var(--secondary));
+    border: 1px solid hsl(var(--border));
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    color: hsl(var(--secondary-foreground));
+}
+
+.build-btn:hover {
+    background: hsl(var(--secondary) / 0.8);
+    border-color: hsl(var(--primary));
+    transform: translateY(-2px);
+}
+
+/* === Bike Image === */
+.bike-img {
+    position: absolute;
+    top: 60%;
+    right: -1.5%;
+    width: 50vw;
+    max-width: 700px;
+    transform: translateY(-50%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* === Cycle Animation Section === */
+.cycle-animation-section {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.cycle-animation-section #wrap {
+    width: 100vw;
+    height: 100vh;
+    background: var(--gradient-mesh);
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    grid-template-rows: repeat(15, 1fr);
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+}
+
+.cycle-animation-section #wrap h1,
+.cycle-animation-section #wrap h2 {
+    grid-area: 4/8/5/13;
+    color: hsl(var(--foreground));
+    position: relative;
+    z-index: 9;
+    font-size: 28px;
+    transition: 0.4s cubic-bezier(0.75, 0.885, 0.32, 1);
+    text-align: right;
+    opacity: 0.8;
+}
+
+.cycle-animation-section #wrap h2 {
+    grid-area: 4/2/5/7;
+    text-align: left;
+    transform: translateY(100px);
+    opacity: 0;
+}
+
+.cycle-animation-section #wrap h3 {
+    position: relative;
+    z-index: 9;
+    grid-area: 10/10/11/10;
+    color: hsl(var(--muted-foreground));
+    opacity: 0.9;
+    transition: 0.4s cubic-bezier(0.75, 0.885, 0.32, 1);
+}
+
+.cycle-animation-section #wrap .toggle {
+    width: 30px;
+    height: 30px;
+    box-shadow: -5px 0 0 hsl(var(--border));
+    z-index: 9;
+    background: hsl(var(--secondary));
+    position: relative;
+    grid-area: 4/2/5/3;
+    transition: 0.2s ease-in-out;
+}
+
+.cycle-animation-section #wrap .toggle.expand:before {
+    content: "";
+    position: absolute;
+    color: hsl(var(--primary));
+    top: -40px;
+    width: 100px;
+    font-weight: 900;
+}
+
+.cycle-animation-section #wrap .toggle i {
+    color: hsl(var(--foreground));
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cycle-animation-section #wrap .toggle:not(.expand) {
+    margin-top: 40px;
+    box-shadow: -5px 0 0 hsl(var(--primary));
+}
+
+.cycle-animation-section #wrap .toggle:not(.expand) i {
+    transform: translate(-50%, -50%) rotate(-90deg);
+}
+
+.cycle-animation-section #wrap input {
+    cursor: pointer;
+    opacity: 0;
+}
+
+.cycle-animation-section #wrap .buy {
+    grid-area: 11/3/12/5;
+    background: linear-gradient(135deg, #1e90ff, #4da6ff);
+    position: relative;
+    height: 50px;
+    left: 0px;
+    border-radius: 8px;
+    z-index: 9;
+    transition: 0.2s ease-in-out;
+    transform: translateY(200px);
+    box-shadow: 0 0 20px rgba(30, 144, 255, 0.3);
+}
+
+.cycle-animation-section #wrap .buy:not(input) {
+    pointer-events: none;
+    -webkit-animation: fadein 0.2s ease-in-out 1 forwards;
+    animation: fadein 0.2s ease-in-out 1 forwards;
+}
+
+@-webkit-keyframes fadein {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.cycle-animation-section #wrap .buy:not(input):after {
+    content: "Buy Now";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0 0 2px #1e90ff;
+    border-radius: inherit;
+    right: 0;
+    top: calc(100% + 10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #1e90ff;
+    cursor: pointer;
+    transition: 0.6s ease-in-out;
+    transform: translateY(400px);
+    opacity: 0;
+}
+
+.cycle-animation-section #wrap .buy:before {
+    content: "Check Out";
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    -webkit-animation: buynow 1s ease-in-out 1 forwards;
+    animation: buynow 1s ease-in-out 1 forwards;
+}
+
+@-webkit-keyframes buynow {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+        content: "Check Out";
+    }
+}
+
+@keyframes buynow {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+        content: "Check Out";
+    }
+}
+
+.cycle-animation-section #wrap input.initial {
+    position: relative;
+    grid-area: 4/2/5/3;
+    z-index: 999;
+    width: 30px;
+    height: 70px;
+    opacity: 0;
+}
+
+.cycle-animation-section #wrap input.initial:first-of-type:hover ~ .toggle.expand {
+    background: linear-gradient(135deg, #1e90ff, #4da6ff);
+}
+
+.cycle-animation-section #wrap input.initial:checked {
+    pointer-events: none;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .toggle:not(.expand) {
+    transform: translateX(-200px);
+    opacity: 0;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ input[type=radio] {
+    pointer-events: all;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .wheeltoggle, 
+.cycle-animation-section #wrap input.initial:checked ~ h3, 
+.cycle-animation-section #wrap input.initial:checked ~ h1 {
+    filter: saturate(1);
+    opacity: 1;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy {
+    transform: translateY(0);
+    min-width: 110px;
+    transition-delay: 1s;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:after {
+    transform: translateY(400px);
+    opacity: 0;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked {
+    transform: translateY(-250px);
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .toggle {
+    opacity: 0;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .frame .wheel .inner {
+    -webkit-animation: wheelroll6 1.25s ease-in-out 1 forwards;
+    animation: wheelroll6 1.25s ease-in-out 1 forwards;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ h2 {
+    transform: translateY(0px);
+    transition-delay: 0.4s;
+    opacity: 1;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .wheeltoggle, 
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ h1, 
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ h3 {
+    transform: translateY(100px);
+    opacity: 0;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .wheeltoggle:nth-of-type(1) {
+    transition-delay: 0.05s;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .wheeltoggle:nth-of-type(2) {
+    transition-delay: 0.1s;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .wheeltoggle:nth-of-type(3) {
+    transition-delay: 0.15s;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .wheeltoggle:nth-of-type(4) {
+    transition-delay: 0.2s;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ h3 {
+    transition-delay: 0.1s;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .buy {
+    -webkit-animation: bounceback 1s ease-in-out 1 forwards;
+    animation: bounceback 1s ease-in-out 1 forwards;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .buy:after {
+    transition-delay: 0.3s;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .buy:before {
+    -webkit-animation: buynow2 1s ease-in-out 1 forwards;
+    animation: buynow2 1s ease-in-out 1 forwards;
+}
+
+@-webkit-keyframes buynow2 {
+    100% {
+        content: "Back";
+    }
+}
+
+@keyframes buynow2 {
+    100% {
+        content: "Back";
+    }
+}
+
+@-webkit-keyframes bounceback {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(200px);
+    }
+    50.5% {
+        transform: translateY(200px);
+        opacity: 0;
+    }
+    51% {
+        transform: translateY(-200px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(-250px);
+    }
+}
+
+@keyframes bounceback {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(200px);
+    }
+    50.5% {
+        transform: translateY(200px);
+        opacity: 0;
+    }
+    51% {
+        transform: translateY(-200px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(-250px);
+    }
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .frame:not(.two):not(i):not(.buy) {
+    transform: scale(0.7) translateX(350px) translateY(50px);
+    transition: 0.75s cubic-bezier(0.75, 0.885, 0.32, 1);
+    transition-delay: 0.25s;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .background:before {
+    transition: transform 0.4s cubic-bezier(0.75, 0.885, 0.32, 1), left 0.4s cubic-bezier(0.75, 0.885, 0.32, 1) !important;
+    transition-delay: 0.4s, 0.8s !important;
+    transform-origin: right;
+    transform: scaleX(2) !important;
+    left: -5%;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:checked ~ .background:after {
+    transform: scaleY(1.25) translateX(-40px) !important;
+    transition-delay: 0.3s;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:not(div) {
+    pointer-events: all;
+    z-index: 999;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .buy:not(div):hover ~ .buy {
+    transition-delay: 0s;
+    background: linear-gradient(135deg, #0066cc, #3399ff);
+}
+
+.cycle-animation-section #wrap .wheeltoggle {
+    box-shadow: 0 0 0 1px #2d3142, 0 10px 20px -20px rgba(30, 144, 255, 0.2);
+    border-radius: 8px;
+    transition: 0.3s ease-in-out;
+    pointer-events: none;
+    filter: saturate(0);
+    opacity: 0.7;
+    background: #282c3a;
+    z-index: 9;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 50px;
+    top: 0;
+    transition: 0.4s ease-in-out;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:nth-of-type(1):after {
+    content: "Wheel Type 1";
+    position: absolute;
+    width: 100%;
+    top: 55px;
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.25;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:nth-of-type(1):before {
+    background: url("Images/wheel1.png") 50% 50%/80% auto no-repeat;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:nth-of-type(2):after {
+    content: "Wheel Type 2";
+    position: absolute;
+    width: 100%;
+    top: 55px;
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.25;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:nth-of-type(2):before {
+    background: url("Images/wheel2.png") 50% 50%/80% auto no-repeat;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:nth-of-type(3):after {
+    content: "Wheel Type 3";
+    position: absolute;
+    width: 100%;
+    top: 55px;
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.25;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:nth-of-type(3):before {
+    background: url("Images/wheel3.png") 50% 50%/80% auto no-repeat;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:nth-of-type(4):after {
+    content: "Wheel Type 4";
+    position: absolute;
+    width: 100%;
+    top: 55px;
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.25;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+.cycle-animation-section #wrap .wheeltoggle:nth-of-type(4):before {
+    background: url("Images/wheel4.png") 50% 50%/80% auto no-repeat;
+}
+
+.cycle-animation-section #wrap input[type=radio],
+.cycle-animation-section #wrap .wheeltoggle {
+    position: absolute;
+    z-index: 999;
+    width: 50px;
+    height: 90px;
+    z-index: 999;
+    pointer-events: none;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel1, 
+.cycle-animation-section #wrap input[type=radio]:not(input):nth-of-type(1),
+.cycle-animation-section #wrap .wheeltoggle.wheel1,
+.cycle-animation-section #wrap .wheeltoggle:not(input):nth-of-type(1) {
+    grid-area: 11/13/12/14;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel2, 
+.cycle-animation-section #wrap input[type=radio]:not(input):nth-of-type(2),
+.cycle-animation-section #wrap .wheeltoggle.wheel2,
+.cycle-animation-section #wrap .wheeltoggle:not(input):nth-of-type(2) {
+    grid-area: 11/12/12/13;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel3, 
+.cycle-animation-section #wrap input[type=radio]:not(input):nth-of-type(3),
+.cycle-animation-section #wrap .wheeltoggle.wheel3,
+.cycle-animation-section #wrap .wheeltoggle:not(input):nth-of-type(3) {
+    grid-area: 11/11/12/12;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel4, 
+.cycle-animation-section #wrap input[type=radio]:not(input):nth-of-type(4),
+.cycle-animation-section #wrap .wheeltoggle.wheel4,
+.cycle-animation-section #wrap .wheeltoggle:not(input):nth-of-type(4) {
+    grid-area: 11/10/12/11;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel1:checked ~ .wheeltoggle:nth-of-type(1),
+.cycle-animation-section #wrap .wheeltoggle.wheel1:checked ~ .wheeltoggle:nth-of-type(1) {
+    box-shadow: 0 0 0 2px #1e90ff, 0 10px 20px -30px rgba(30, 144, 255, 0.3);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel1:hover ~ .wheeltoggle:nth-of-type(1),
+.cycle-animation-section #wrap .wheeltoggle.wheel1:hover ~ .wheeltoggle:nth-of-type(1) {
+    box-shadow: 0 0 0 1px #efefef, 0 10px 20px -10px #4e567d;
+    transform: scale(1.05);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel1:hover ~ .wheeltoggle:nth-of-type(1):before,
+.cycle-animation-section #wrap .wheeltoggle.wheel1:hover ~ .wheeltoggle:nth-of-type(1):before {
+    transform: rotate(180deg);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel1:checked ~ .frame > div.wheel,
+.cycle-animation-section #wrap .wheeltoggle.wheel1:checked ~ .frame > div.wheel {
+    -webkit-animation: wheelout1 0.75s ease-in-out 1 forwards 0.25s;
+    animation: wheelout1 0.75s ease-in-out 1 forwards 0.25s;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel1:checked ~ .frame > div.wheel .inner:before,
+.cycle-animation-section #wrap .wheeltoggle.wheel1:checked ~ .frame > div.wheel .inner:before {
+    background-image: url("Images/wheel1.png");
+    -webkit-animation: wheelroll1 1s ease-in-out 1 forwards 0s;
+    animation: wheelroll1 1s ease-in-out 1 forwards 0s;
+}
+
+@-webkit-keyframes wheelroll1 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+@keyframes wheelroll1 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+@-webkit-keyframes wheelroll6 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes wheelroll6 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel1:checked ~ .frame > div.wheel.back,
+.cycle-animation-section #wrap .wheeltoggle.wheel1:checked ~ .frame > div.wheel.back {
+    -webkit-animation: wheelback1 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+    animation: wheelback1 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+}
+
+@-webkit-keyframes wheelback1 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(-700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@keyframes wheelback1 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(-700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@-webkit-keyframes wheelout1 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@keyframes wheelout1 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel1:checked ~ .frame > div:not(.wheel),
+.cycle-animation-section #wrap .wheeltoggle.wheel1:checked ~ .frame > div:not(.wheel) {
+    -webkit-animation: jump1 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+    animation: jump1 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+}
+
+@-webkit-keyframes jump1 {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-75px) rotate(-2.5deg);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes jump1 {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-75px) rotate(-2.5deg);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Similar patterns for wheel2, wheel3, wheel4 - continuing with wheel2 */
+.cycle-animation-section #wrap input[type=radio].wheel2:checked ~ .wheeltoggle:nth-of-type(2),
+.cycle-animation-section #wrap .wheeltoggle.wheel2:checked ~ .wheeltoggle:nth-of-type(2) {
+    box-shadow: 0 0 0 2px #1e90ff, 0 10px 20px -30px rgba(30, 144, 255, 0.3);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel2:hover ~ .wheeltoggle:nth-of-type(2),
+.cycle-animation-section #wrap .wheeltoggle.wheel2:hover ~ .wheeltoggle:nth-of-type(2) {
+    box-shadow: 0 0 0 1px #efefef, 0 10px 20px -10px #4e567d;
+    transform: scale(1.05);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel2:hover ~ .wheeltoggle:nth-of-type(2):before,
+.cycle-animation-section #wrap .wheeltoggle.wheel2:hover ~ .wheeltoggle:nth-of-type(2):before {
+    transform: rotate(180deg);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel2:checked ~ .frame > div.wheel,
+.cycle-animation-section #wrap .wheeltoggle.wheel2:checked ~ .frame > div.wheel {
+    -webkit-animation: wheelout2 0.75s ease-in-out 1 forwards 0.25s;
+    animation: wheelout2 0.75s ease-in-out 1 forwards 0.25s;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel2:checked ~ .frame > div.wheel .inner:before,
+.cycle-animation-section #wrap .wheeltoggle.wheel2:checked ~ .frame > div.wheel .inner:before {
+    background-image: url("Images/wheel2.png");
+    -webkit-animation: wheelroll2 1s ease-in-out 1 forwards 0s;
+    animation: wheelroll2 1s ease-in-out 1 forwards 0s;
+}
+
+@-webkit-keyframes wheelroll2 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+@keyframes wheelroll2 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel2:checked ~ .frame > div.wheel.back,
+.cycle-animation-section #wrap .wheeltoggle.wheel2:checked ~ .frame > div.wheel.back {
+    -webkit-animation: wheelback2 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+    animation: wheelback2 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+}
+
+@-webkit-keyframes wheelback2 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(-700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@keyframes wheelback2 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(-700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@-webkit-keyframes wheelout2 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@keyframes wheelout2 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel2:checked ~ .frame > div:not(.wheel),
+.cycle-animation-section #wrap .wheeltoggle.wheel2:checked ~ .frame > div:not(.wheel) {
+    -webkit-animation: jump2 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+    animation: jump2 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+}
+
+@-webkit-keyframes jump2 {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-75px) rotate(-2.5deg);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes jump2 {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-75px) rotate(-2.5deg);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Wheel 3 styles */
+.cycle-animation-section #wrap input[type=radio].wheel3:checked ~ .wheeltoggle:nth-of-type(3),
+.cycle-animation-section #wrap .wheeltoggle.wheel3:checked ~ .wheeltoggle:nth-of-type(3) {
+    box-shadow: 0 0 0 2px #1e90ff, 0 10px 20px -30px rgba(30, 144, 255, 0.3);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel3:hover ~ .wheeltoggle:nth-of-type(3),
+.cycle-animation-section #wrap .wheeltoggle.wheel3:hover ~ .wheeltoggle:nth-of-type(3) {
+    box-shadow: 0 0 0 1px #efefef, 0 10px 20px -10px #4e567d;
+    transform: scale(1.05);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel3:hover ~ .wheeltoggle:nth-of-type(3):before,
+.cycle-animation-section #wrap .wheeltoggle.wheel3:hover ~ .wheeltoggle:nth-of-type(3):before {
+    transform: rotate(180deg);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel3:checked ~ .frame > div.wheel,
+.cycle-animation-section #wrap .wheeltoggle.wheel3:checked ~ .frame > div.wheel {
+    -webkit-animation: wheelout3 0.75s ease-in-out 1 forwards 0.25s;
+    animation: wheelout3 0.75s ease-in-out 1 forwards 0.25s;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel3:checked ~ .frame > div.wheel .inner:before,
+.cycle-animation-section #wrap .wheeltoggle.wheel3:checked ~ .frame > div.wheel .inner:before {
+    background-image: url("Images/wheel3.png");
+    -webkit-animation: wheelroll3 1s ease-in-out 1 forwards 0s;
+    animation: wheelroll3 1s ease-in-out 1 forwards 0s;
+}
+
+@-webkit-keyframes wheelroll3 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+@keyframes wheelroll3 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel3:checked ~ .frame > div.wheel.back,
+.cycle-animation-section #wrap .wheeltoggle.wheel3:checked ~ .frame > div.wheel.back {
+    -webkit-animation: wheelback3 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+    animation: wheelback3 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+}
+
+@-webkit-keyframes wheelback3 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(-700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@keyframes wheelback3 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(-700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@-webkit-keyframes wheelout3 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@keyframes wheelout3 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel3:checked ~ .frame > div:not(.wheel),
+.cycle-animation-section #wrap .wheeltoggle.wheel3:checked ~ .frame > div:not(.wheel) {
+    -webkit-animation: jump3 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+    animation: jump3 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+}
+
+@-webkit-keyframes jump3 {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-75px) rotate(-2.5deg);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes jump3 {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-75px) rotate(-2.5deg);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/* Wheel 4 styles */
+.cycle-animation-section #wrap input[type=radio].wheel4:checked ~ .wheeltoggle:nth-of-type(4),
+.cycle-animation-section #wrap .wheeltoggle.wheel4:checked ~ .wheeltoggle:nth-of-type(4) {
+    box-shadow: 0 0 0 2px #1e90ff, 0 10px 20px -30px rgba(30, 144, 255, 0.3);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel4:hover ~ .wheeltoggle:nth-of-type(4),
+.cycle-animation-section #wrap .wheeltoggle.wheel4:hover ~ .wheeltoggle:nth-of-type(4) {
+    box-shadow: 0 0 0 1px #efefef, 0 10px 20px -10px #4e567d;
+    transform: scale(1.05);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel4:hover ~ .wheeltoggle:nth-of-type(4):before,
+.cycle-animation-section #wrap .wheeltoggle.wheel4:hover ~ .wheeltoggle:nth-of-type(4):before {
+    transform: rotate(180deg);
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel4:checked ~ .frame > div.wheel,
+.cycle-animation-section #wrap .wheeltoggle.wheel4:checked ~ .frame > div.wheel {
+    -webkit-animation: wheelout4 0.75s ease-in-out 1 forwards 0.25s;
+    animation: wheelout4 0.75s ease-in-out 1 forwards 0.25s;
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel4:checked ~ .frame > div.wheel .inner:before,
+.cycle-animation-section #wrap .wheeltoggle.wheel4:checked ~ .frame > div.wheel .inner:before {
+    background-image: url("Images/wheel4.png");
+    -webkit-animation: wheelroll4 1s ease-in-out 1 forwards 0s;
+    animation: wheelroll4 1s ease-in-out 1 forwards 0s;
+}
+
+@-webkit-keyframes wheelroll4 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+@keyframes wheelroll4 {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(720deg);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel4:checked ~ .frame > div.wheel.back,
+.cycle-animation-section #wrap .wheeltoggle.wheel4:checked ~ .frame > div.wheel.back {
+    -webkit-animation: wheelback4 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+    animation: wheelback4 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+}
+
+@-webkit-keyframes wheelback4 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(-700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@keyframes wheelback4 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(-700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@-webkit-keyframes wheelout4 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+@keyframes wheelout4 {
+    0% {
+        transform: translate(0px);
+    }
+    50% {
+        transform: translateX(700px);
+    }
+    100% {
+        transform: translate(0px);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio].wheel4:checked ~ .frame > div:not(.wheel),
+.cycle-animation-section #wrap .wheeltoggle.wheel4:checked ~ .frame > div:not(.wheel) {
+    -webkit-animation: jump4 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+    animation: jump4 0.75s cubic-bezier(0.75, 0.885, 0.32, 1) 1 forwards 0.25s;
+}
+
+@-webkit-keyframes jump4 {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-75px) rotate(-2.5deg);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes jump4 {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-75px) rotate(-2.5deg);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.cycle-animation-section #wrap input[type=radio]:checked ~ .frame > div:not(.wheel),
+.cycle-animation-section #wrap .wheeltoggle:checked ~ .frame > div:not(.wheel) {
+    -webkit-animation: jump 1s ease-in-out 1 forwards;
+    animation: jump 1s ease-in-out 1 forwards;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .toggle {
+    box-shadow: -5px 0 0 #1e90ff;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ .toggle:not(.expand) {
+    box-shadow: -5px 0 0 rgba(255, 255, 255, 0.15);
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle) {
+    transform: rotate(0deg);
+    margin-left: 0px;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle) *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle) {
+    transform: rotate(0deg);
+    margin-left: 0px;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle) *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle):before, 
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle) *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle):after {
+    transform: rotate(0deg);
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle).background:after {
+    transform: scaleY(1.25) translateX(30px);
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle).background:before {
+    transition: 0.5s cubic-bezier(0.75, 0.885, 0.32, 1);
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle).frame {
+    transform: scale(0.7) rotate(0deg) translateY(50px);
+    margin-left: -25px;
+}
+
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle):before, 
+.cycle-animation-section #wrap input.initial:checked ~ *:not(.two):not(i):not(.buy):not(h1):not(h2):not(h3):not(.toggle):after {
+    transform: rotate(0deg);
+}
+
+.cycle-animation-section #wrap * {
+    transition: transform 0.3s cubic-bezier(0.75, 0.885, 0.32, 1), margin-left 0.3s cubic-bezier(0.75, 0.885, 0.32, 1);
+}
+
+.cycle-animation-section #wrap *.frame {
+    transition: transform 0.6s cubic-bezier(0.75, 0.885, 0.32, 1), margin-left 0.4s cubic-bezier(0.75, 0.885, 0.32, 1);
+    transition-delay: 0.2s, 0.4s;
+}
+
+.cycle-animation-section #wrap *:before, 
+.cycle-animation-section #wrap *:after {
+    transition: transform 0.3s cubic-bezier(0.75, 0.885, 0.32, 1), margin-left 0.3s cubic-bezier(0.75, 0.885, 0.32, 1);
+}
+
+.cycle-animation-section #wrap .background {
+    display: block;
+    grid-area: 1/1/16/16;
+    position: relative;
+    z-index: 1;
+}
+
+.cycle-animation-section #wrap .background:before {
+    content: "";
+    position: absolute;
+    width: 65%;
+    height: 100%;
+    left: 35%;
+    top: 0;
+    background: #1e212d;
+    z-index: 2;
+    transition: cubic-bezier(0.75, 0.885, 0.32, 1) 0.5s ease-in-out;
+}
+
+.cycle-animation-section #wrap .background:after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 180px;
+    font-weight: 900;
+    color: rgba(30, 144, 255, 0.08);
+    transition: 1s ease-in-out;
+    transform: scaleY(1.2) rotate(-5deg);
+    letter-spacing: -8px;
+    text-shadow: 0 0 100px rgba(30, 144, 255, 0.05);
+}
+
+.cycle-animation-section #wrap .frame {
+    position: absolute;
+    top: 60px;
+    left: 250px;
+    width: 427px;
+    height: 365px;
+    z-index: 2;
+    transform-origin: 190px 210px;
+    transform: scale(0.8) rotate(-62.5deg);
+}
+
+.cycle-animation-section #wrap .frame div {
+    position: absolute;
+    background-size: cover;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.cycle-animation-section #wrap .frame div.wheel.two.front, 
+.cycle-animation-section #wrap .frame div.wheel.three.front, 
+.cycle-animation-section #wrap .frame div.wheel.four.front {
+    transform: translateX(700px);
+    margin-left: 0px;
+}
+
+.cycle-animation-section #wrap .frame div.wheel.two.back, 
+.cycle-animation-section #wrap .frame div.wheel.three.back, 
+.cycle-animation-section #wrap .frame div.wheel.four.back {
+    transform: translateX(-700px);
+}
+
+.cycle-animation-section #wrap .frame div.wheel.front {
+    transform-origin: 273px 190px;
+    margin-left: -75px;
+    transform: rotate(115deg);
+    transition-delay: 0.5s, 0.8s;
+    z-index: 2;
+}
+
+.cycle-animation-section #wrap .frame div.wheel.back {
+    z-index: -1;
+}
+
+.cycle-animation-section #wrap .frame div.wheel.back .inner {
+    left: -40px;
+}
+
+.cycle-animation-section #wrap .frame div.wheel .inner {
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    border-radius: 100%;
+    z-index: -1;
+    top: 170px;
+    left: 300px;
+}
+
+.cycle-animation-section #wrap .frame div.wheel .inner:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url("Images/wheel1.png");
+    background-size: contain;
+    transform: rotate(360deg);
+    transition: transform 1.25s cubic-bezier(0.75, 0.885, 0.32, 1), background-image 0s ease-in-out;
+    transition-delay: 0.1s, 0.5s;
+}
+
+.cycle-animation-section #wrap .frame div.rear {
+    background-image: url("Images/rear.png");
+}
+
+.cycle-animation-section #wrap .frame div.stem {
+    background-image: url("Images/stem.png");
+    transform-origin: 273px 190px;
+    margin-left: -105px;
+    transform: rotate(115deg);
+    transition-delay: 0.5s, 0.8s;
+}
+
+.cycle-animation-section #wrap .frame div.shaft {
+    background-image: url("Images/shaft.png");
+    transform-origin: 220px 200px;
+    transform: translateX(-70px) translateY(40px);
+    transition-delay: 0.8s;
+}
+
+.cycle-animation-section #wrap .frame div.seat {
+    background-image: url("Images/seat.png");
+    transform: translateY(100px) translateX(40px);
+    transition: 0.4s ease-in-out;
+    transition-delay: 0.65s;
+    z-index: -1;
+}
+/* =
+== Features Section === */
+.features-section {
+    padding: 10px 60px;
+    background: var(--gradient-mesh);
+    position: relative;
+}
+
+.features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 3.5rem;
+    text-align: center;
+    color: transparent;
+    -webkit-text-stroke: 2px hsl(var(--foreground));
+    text-stroke: 2px hsl(var(--foreground));
+    margin-bottom: 80px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.features-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.feature-item {
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 60px;
+    align-items: center;
+    min-height: 350px;
+}
+
+.feature-item.reverse {
+    direction: rtl;
+}
+
+.feature-item.reverse > * {
+    direction: ltr;
+}
+
+.feature-content {
+    padding: 100px;
+}
+
+.feature-content h3 {
+    font-family: 'Anton', sans-serif;
+    font-size: 2.2rem;
+    color: transparent;
+    -webkit-text-stroke: 1.5px hsl(var(--foreground));
+    text-stroke: 1.5px hsl(var(--foreground));
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+
+.feature-content p {
+    font-family: 'Roboto Condensed', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: hsl(var(--muted-foreground));
+    font-weight: 300;
+    margin-bottom: 24px;
+}
+
+.feature-btn {
+    background: hsl(var(--primary));
+    border: none;
+    padding: 12px 24px;
+    color: hsl(var(--primary-foreground));
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.feature-btn:hover {
+    background: hsl(var(--primary) / 0.9);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.feature-image {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-image:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+
+
+.placeholder-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: hsl(var(--secondary));
+    border: 2px solid hsl(var(--border));
+    transition: all 0.3s ease;
+}
+
+.placeholder-image i {
+    font-size: 4rem;
+    color: hsl(var(--primary));
+    transition: all 0.3s ease;
+}
+
+.chatbot-placeholder {
+    background: linear-gradient(135deg, hsl(var(--secondary)), hsl(var(--card)));
+}
+
+.marketplace-placeholder {
+    background: linear-gradient(135deg, hsl(var(--card)), hsl(var(--secondary)));
+}
+
+.feature-item:hover .placeholder-image {
+    border-color: hsl(var(--primary));
+    transform: translateY(-5px);
+}
+
+.feature-item:hover .placeholder-image i {
+    transform: scale(1.1);
+    color: hsl(var(--primary));
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .features-section {
+        padding: 80px 40px;
+    }
+    
+    .features-title {
+        font-size: 2.8rem;
+        margin-bottom: 60px;
+    }
+    
+    .feature-item {
+        grid-template-columns: 1.5fr 1fr;
+        gap: 40px;
+        min-height: 300px;
+    }
+    
+    .feature-content {
+        padding: 30px;
+    }
+    
+    .feature-content h3 {
+        font-size: 1.8rem;
+    }
+    
+    .feature-image {
+        width: 240px;
+        height: 240px;
+    }
+}
+
+@media (max-width: 768px) {
+    .features-section {
+        padding: 60px 20px;
+    }
+    
+    .features-title {
+        font-size: 2.2rem;
+        margin-bottom: 40px;
+    }
+    
+    .features-grid {
+        gap: 60px;
+    }
+    
+    .feature-item {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        min-height: auto;
+        text-align: center;
+    }
+    
+    .feature-item.reverse {
+        direction: ltr;
+    }
+    
+    .feature-content {
+        padding: 20px;
+        order: 2;
+    }
+    
+    .feature-image {
+        width: 200px;
+        height: 200px;
+        order: 1;
+    }
+    
+    .feature-content h3 {
+        font-size: 1.6rem;
+        margin-bottom: 16px;
+    }
+    
+    .feature-content p {
+        font-size: 1rem;
+    }
+    
+    .placeholder-image i {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .features-title {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+    
+    .feature-content h3 {
+        font-size: 1.4rem;
+    }
+    
+    .feature-image {
+        width: 180px;
+        height: 180px;
+    }
+    
+    .placeholder-image i {
+        font-size: 2.5rem;
+    }
+}/* 
+Engineered Section */
+.engineered-section {
+    margin-top:-30px;
+    position: relative;
+    min-height: 500px;
+    background-color: hsl(var(--background));
+    background-image: url('./Images/engineered-dark-bike.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    z-index: 1000;
+    isolation: isolate;
+}
+
+/* Curved transition shape */
+.engineered-section::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: 0;
+    right: 0;
+    height: 100px;
+    background: hsl(var(--background));
+    clip-path: ellipse(100% 100% at 50% 100%);
+    z-index: 1001;
+}
+
+/* Removed transparency overlay for better text visibility */
+
+.engineered-overlay {
+    position: relative;
+    z-index: 3;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 2rem 80px 2rem;
+    width: 100%;
+}
+
+.engineered-content {
+    max-width: 600px;
+    margin-top: auto;
+    margin-left:100px;
+}
+
+.engineered-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    margin-left: 100px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.engineered-description {
+    font-size: 1.1rem;
+    color: #ffffff;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+    margin-left: 100px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.engineered-btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid hsl(var(--foreground));
+    color: hsl(var(--foreground));
+    font-size: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    margin-left:100px;
+}
+
+.engineered-btn:hover {
+    background: hsl(var(--primary));
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px hsla(var(--primary) / 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .engineered-overlay {
+        padding: 60px 2rem;
+        text-align: center;
+    }
+    
+    .engineered-content {
+        max-width: 100%;
+    }
+    
+    .engineered-title {
+        font-size: 2.5rem;
+    }
+    
+    .engineered-description {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .engineered-title {
+        font-size: 2rem;
+    }
+    
+    .engineered-section {
+        min-height: 500px;
+    }
+    
+    .engineered-overlay {
+        padding: 40px 1rem;
+    }
+}/* Foo
+ter Styles */
+.main-footer {
+    background: var(--gradient-mesh);
+    padding: 60px 0 40px 0;
+    position: relative;
+    z-index: 1001;
+    border-bottom: 1px solid #ffffff;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+}
+
+/* Add horizontal line across all columns */
+.footer-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.5px;
+    background: #ffffff;
+    z-index: 1;
+}
+
+.footer-column {
+    position: relative;
+    text-align: center;
+    padding: 7px 1rem;
+    z-index: 2;
+}
+
+/* Vertical divider lines between sections */
+.footer-column:not(:last-child) {
+    border-right: 1px solid #ffffff;
+}
+
+.footer-title {
+    font-family: 'Anton', sans-serif;
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 300;
+    text-align: center;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.footer-links li {
+    margin-bottom: 1rem;
+}
+
+.footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    font-family: 'Roboto Condensed', sans-serif;
+    display: block;
+}
+
+.footer-links a:hover {
+    color: hsl(var(--primary));
+}
+
+/* Non-link text (like location) */
+.footer-links li:not(:has(a)) {
+    color: #ffffff;
+    font-size: 1rem;
+    font-family: 'Roboto Condensed', sans-serif;
+}
+
+/* Footer buttons */
+.footer-btn {
+    background: hsl(var(--primary));
+    border: none;
+    padding: 8px 16px;
+    color: #ffffff;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin: 2px 0;
+    width: 100%;
+}
+
+.footer-btn:hover {
+    background: hsl(var(--primary) / 0.9);
+    transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-column:nth-child(2n) {
+        border-right: none;
+    }
+    
+    .footer-column:nth-child(odd) {
+        border-right: 1px solid hsl(var(--muted-foreground));
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-column {
+        border-right: none;
+        padding: 1rem 0;
+    }
+    
+    .footer-column:not(:last-child) {
+        border-bottom: 1px solid hsl(var(--muted-foreground));
+        margin-bottom: 1rem;
+        padding-bottom: 2rem;
+    }
+    
+    .main-footer {
+        padding: 40px 0 30px 0;
+    }
+}/* Foo
+ter Bottom Section */
+.footer-bottom {
+    border-top: 1px solid #ffffff;
+    padding: 40px 0;
+    background: var(--gradient-mesh);
+}
+
+.footer-bottom-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-bottom-left p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-family: 'Roboto Condensed', sans-serif;
+    line-height: 1.4;
+}
+
+.footer-bottom-left p:first-child {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.footer-bottom-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.footer-bottom-right a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-family: 'Roboto Condensed', sans-serif;
+    transition: color 0.3s ease;
+}
+
+.footer-bottom-right a:hover {
+    color: hsl(var(--primary));
+}
+
+.footer-bottom-right .separator {
+    color: #ffffff;
+    font-size: 0.85rem;
+}
+
+/* Responsive Design for Footer Bottom */
+@media (max-width: 768px) {
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 1.5rem;
+    }
+    
+    .footer-bottom-left p {
+        font-size: 0.8rem;
+    }
+    
+    .footer-bottom-right {
+        justify-content: center;
+    }
+    
+    .footer-bottom-right a {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-bottom {
+        padding: 15px 0;
+    }
+    
+    .footer-bottom-right {
+        flex-direction: column;
+        gap: 3.5rem;
+    }
+    
+    .footer-bottom-right .separator {
+        display: none;
+    }
+}

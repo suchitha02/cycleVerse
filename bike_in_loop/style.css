@@ -1,0 +1,79 @@
+body {
+  background: black;
+  overflow: hidden;
+}
+
+/* This centers the bike's image inside its wrapper */
+.centerBike {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: 26px;
+  margin-left: -12px;
+}
+
+/* This centers the main elements */
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -50px;
+  margin-left: -50px;
+}
+
+/* The orange loop */
+#loop {
+  height: 100px;
+  width: 100px;
+  border: #bb5f27 solid 4px;
+  border-radius: 200px; /* Makes it a circle */
+}
+
+/* The glowing line at the bottom */
+#loop:before {
+  background: linear-gradient(to left, #bb5f2700 0%, #bb5f27 30%, #bb5f27 70%, #bb5f2700 100%);
+  content: "";
+  display: block;
+  height: 4px;
+  left: -100px;
+  position: relative;
+  top: 100px;
+  width: 300px;
+}
+
+/* The container for the bike, this one rotates */
+#bike-wrapper {
+  height: 108px;
+  width: 108px;
+  animation: drive 3s linear infinite;
+}
+
+/* The bike itself */
+#bike {
+  height: 24px;
+  width: 25px;
+  background-image: url("https://s3-us-west-2.amazonaws.com/s.cdpn.io/133687/motorbike.png");
+}
+
+/* The animation for the bike */
+@keyframes drive {
+  0% {
+    margin-left: -364px; /* Starts off-screen to the left */
+    opacity: 0;
+  }
+  33.33% {
+    transform: rotate(0deg);
+    margin-left: -50px; /* Moves to the center */
+    opacity: 1;
+  }
+  66.66% {
+    transform: rotate(-360deg); /* Spins 360 degrees */
+    margin-left: -50px; /* Stays in the center */
+    opacity: 1;
+  }
+  100% {
+    margin-left: 264px; /* Moves off-screen to the right */
+    transform: rotate(-360deg);
+    opacity: 0;
+  }
+}

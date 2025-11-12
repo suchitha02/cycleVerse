@@ -1,0 +1,225 @@
+.bike-canvas-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.bike-canvas {
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  cursor: default;
+  transition: box-shadow 0.2s ease;
+}
+
+.bike-canvas:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+.part-tooltip {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Canvas loading state */
+.canvas-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  background: #f8fafc;
+  border: 2px dashed #cbd5e0;
+  border-radius: 8px;
+  color: #4a5568;
+  font-size: 1rem;
+}
+
+.canvas-loading::before {
+  content: '⚙️';
+  font-size: 2rem;
+  margin-right: 0.5rem;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Part selection indicators */
+.part-selected {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+}
+
+.part-hovered {
+  outline: 2px solid #a0aec0;
+  outline-offset: 1px;
+}
+
+/* Drag and drop indicators */
+.canvas-drag-over {
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.canvas-drop-zone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100px;
+  height: 100px;
+  border: 2px dashed #667eea;
+  border-radius: 50%;
+  background: rgba(102, 126, 234, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #667eea;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.canvas-drag-over .canvas-drop-zone {
+  opacity: 1;
+}
+
+/* Responsive canvas sizing */
+@media (max-width: 1024px) {
+  .bike-canvas {
+    max-width: 100%;
+    max-height: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .bike-canvas {
+    border-width: 1px;
+  }
+
+  .part-tooltip {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .part-tooltip {
+    position: fixed;
+    top: auto;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Animation for part additions */
+@keyframes partAppear {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.part-appear {
+  animation: partAppear 0.3s ease-out;
+}
+
+/* Grid overlay styles */
+.canvas-grid {
+  opacity: 0.3;
+}
+
+.canvas-grid.visible {
+  opacity: 0.6;
+}/*
+ Dragging states */
+.bike-canvas.dragging {
+  cursor: grabbing !important;
+}
+
+.bike-canvas:active {
+  cursor: grabbing;
+}
+
+/* Part interaction states */
+.part-dragging {
+  opacity: 0.8;
+  transform: scale(1.05);
+}
+
+/* Enhanced visual feedback */
+.bike-canvas:hover {
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Smooth transitions for part movements */
+.part-transition {
+  transition: all 0.2s ease-out;
+}
+
+/* Grid toggle button */
+.canvas-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.grid-toggle {
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.grid-toggle:hover {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.grid-toggle.active {
+  background: #667eea;
+  color: white;
+  border-color: #667eea;
+}.export-can
+vas-button {
+  padding: 0.25rem 0.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.export-canvas-button:hover {
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transform: scale(1.05);
+}

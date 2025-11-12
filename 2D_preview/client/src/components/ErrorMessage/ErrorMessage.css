@@ -1,0 +1,152 @@
+.error-message {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid;
+  background-color: #fff;
+  margin: 1rem;
+}
+
+.error-message.error {
+  border-color: #fed7d7;
+  background-color: #fef5e7;
+}
+
+.error-message.warning {
+  border-color: #fbd38d;
+  background-color: #fffbf0;
+}
+
+.error-message.info {
+  border-color: #bee3f8;
+  background-color: #f0f9ff;
+}
+
+.error-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.error-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.error-text {
+  flex: 1;
+}
+
+.error-title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.error-message.error .error-title {
+  color: #c53030;
+}
+
+.error-message.warning .error-title {
+  color: #d69e2e;
+}
+
+.error-message.info .error-title {
+  color: #3182ce;
+}
+
+.error-description {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.error-message.error .error-description {
+  color: #742a2a;
+}
+
+.error-message.warning .error-description {
+  color: #744210;
+}
+
+.error-message.info .error-description {
+  color: #2a4365;
+}
+
+.error-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+  border-top: 1px solid;
+}
+
+.error-message.error .error-actions {
+  border-top-color: #fed7d7;
+}
+
+.error-message.warning .error-actions {
+  border-top-color: #fbd38d;
+}
+
+.error-message.info .error-actions {
+  border-top-color: #bee3f8;
+}
+
+.retry-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.error-message.error .retry-button {
+  background-color: #c53030;
+  color: white;
+}
+
+.error-message.error .retry-button:hover {
+  background-color: #9c2626;
+}
+
+.error-message.warning .retry-button {
+  background-color: #d69e2e;
+  color: white;
+}
+
+.error-message.warning .retry-button:hover {
+  background-color: #b7791f;
+}
+
+.error-message.info .retry-button {
+  background-color: #3182ce;
+  color: white;
+}
+
+.error-message.info .retry-button:hover {
+  background-color: #2c5aa0;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .error-message {
+    margin: 0.5rem;
+    padding: 1rem;
+  }
+
+  .error-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .error-actions {
+    justify-content: center;
+  }
+
+  .retry-button {
+    width: 100%;
+  }
+}

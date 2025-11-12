@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CycleVerse</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <h1 class="logo">CycleVerse</h1>
+      <nav>
+        <ul>
+          <li>Home</li>
+          <li onclick="openPedalPulseChallenges()">Challenges</li>
+          <li onclick="openSubscription()">Subscription</li>
+          <li onclick="openAbout()">About</li>
+          <li onclick="openContact()">Contact</li>
+        </ul>
+      </nav>
+      <button class="test-btn" onclick="openGoBeyondBike()">
+        Go Beyond the Bike
+      </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h3 class="tagline">Power, Precision, Presence</h3>
+      <!-- Bike above text -->
+      <img src="./bike.png" alt="bike" class="bike-img" />
+      <h1 class="super-text">Super Rider</h1>
+      <div class="hero-content">
+        <div class="hero-text">
+          <p class="description">
+            Lightweight, Agile, Built for the Urban Explorer. Power, Precision,
+            Presence. Discover the new era of performance cycling.
+          </p>
+          <div class="buttons">
+            <button class="shop-btn" onclick="openLogin()">Login</button>
+            <button class="build-btn" onclick="open2DPreview()">
+              Build Your Ride
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cycle Animation Section -->
+    <section class="cycle-animation-section">
+      <div id="wrap">
+        <input class="initial" type="checkbox" />
+        <input class="wheel1" name="wheel" type="radio" />
+        <input class="wheel2" name="wheel" type="radio" />
+        <input class="wheel3" name="wheel" type="radio" />
+        <input class="wheel4" name="wheel" type="radio" />
+        <input class="buy" type="checkbox" />
+        <h1>Configure the Bike</h1>
+        <h3>Wheels</h3>
+        <div class="wheeltoggle"></div>
+        <div class="wheeltoggle"></div>
+        <div class="wheeltoggle"></div>
+        <div class="wheeltoggle"></div>
+        <div class="buy"></div>
+        <div class="toggle expand">
+          <i class="fas fa-bicycle"></i>
+        </div>
+        <div class="toggle">
+          <i class="fas fa-bicycle"></i>
+        </div>
+        <div class="background"></div>
+        <div class="frame">
+          <div class="rear"></div>
+          <div class="stem"></div>
+          <div class="shaft"></div>
+          <div class="seat"></div>
+          <div class="wheel one front">
+            <div class="inner"></div>
+          </div>
+          <div class="wheel one back">
+            <div class="inner"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <div class="features-container">
+        <h2 class="features-title">WE'VE GOT YOU COVERED</h2>
+
+        <div class="features-grid">
+          <!-- 2D Customization - Content Left, Image Right -->
+          <div class="feature-item">
+            <div class="feature-content">
+              <h3>2D CUSTOMIZATION</h3>
+              <p>
+                Design your perfect ride with our intuitive 2D customization
+                tools and real-time preview.
+              </p>
+              <button class="feature-btn" onclick="open2DPreview()">
+                Try 2D Designer
+              </button>
+            </div>
+            <div class="feature-image" onclick="open2DPreview()">
+              <img src="./Images/2d-preview.jpg" alt="2D Customization" />
+            </div>
+          </div>
+
+          <!-- 3D Preview - Image Left, Content Right -->
+          <div class="feature-item">
+            <div class="feature-image" onclick="open3DPreview()">
+              <img src="./Images/3d-preview.jpg" alt="3D Preview" />
+            </div>
+            <div class="feature-content">
+              <h3>3D PREVIEW</h3>
+              <p>
+                Experience your custom bike in stunning 3D detail before you
+                build.
+              </p>
+              <button class="feature-btn" onclick="open3DPreview()">
+                Launch 3D View
+              </button>
+            </div>
+          </div>
+
+          <!-- Chatbot - Content Left, Image Right -->
+          <div class="feature-item">
+            <div class="feature-content">
+              <h3>AI CHATBOT ASSISTANCE</h3>
+              <p>
+                Get instant help and recommendations from our intelligent bike
+                configuration assistant.
+              </p>
+              <button class="feature-btn" onclick="openChatbot()">
+                Start Chat
+              </button>
+            </div>
+            <div class="feature-image" onclick="openChatbot()">
+              <div class="placeholder-image chatbot-placeholder">
+                <img src="./Images/chatbot.png" alt="chatbot" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Marketplace - Image Left, Content Right -->
+          <div class="feature-item">
+            <div class="feature-image" onclick="openMarketplace()">
+              <div class="placeholder-image marketplace-placeholder">
+                <img src="./Images/marketplace.jpg" alt="marketplace" />
+              </div>
+            </div>
+            <div class="feature-content">
+              <h3>MARKETPLACE</h3>
+              <p>
+                Browse and purchase premium parts, accessories, and complete
+                builds from our marketplace.
+              </p>
+              <button class="feature-btn" onclick="openMarketplace()">
+                Browse Store
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineered Section -->
+    <section class="engineered-section">
+      <div class="engineered-overlay">
+        <div class="engineered-content">
+          <h2 class="engineered-title">ENGINEERED FOR<br />THE RIDE.</h2>
+          <p class="engineered-description">
+            Whether you're conquering the city streets or making a statement at
+            every turn, our bikes deliver an unmatched riding experience. This
+            isn't just cycling — it's riding reimagined.
+          </p>
+          <button class="engineered-btn" onclick="openAbout()">About Us</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+      <div class="footer-container">
+        <div class="footer-column">
+          <h3 class="footer-title">CONTACT</h3>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:info@bikebuilder.com" onclick="openContact()"
+                >info@bikebuilder.com</a
+              >
+            </li>
+            <li><a href="tel:+1564-644-5965">+1564-644-5965</a></li>
+            <li>Los Angeles, CA</li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">CHATBOT</h3>
+          <ul class="footer-links">
+            <li><a href="#" onclick="openChatbot()">AI Assistant</a></li>
+            <li><a href="#" onclick="openFAQ()">Help & Support</a></li>
+            <li><a href="#" onclick="openFAQ()">Quick Answers</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">COMMUNITY</h3>
+          <ul class="footer-links">
+            <li><a href="#" onclick="openCommunity()">Forums</a></li>
+            <li><a href="#" onclick="openCommunity()">Events</a></li>
+            <li><a href="#" onclick="openCommunity()">User Groups</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3 class="footer-title">FAQ</h3>
+          <ul class="footer-links">
+            <li><a href="#" onclick="openFAQ()">Help Center</a></li>
+            <li><a href="#" onclick="openFAQ()">Documentation</a></li>
+            <li><a href="#" onclick="openFAQ()">Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Section -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-container">
+          <div class="footer-bottom-left">
+            <p>&copy; 2024 BikeBuilder. All rights reserved.</p>
+            <p>
+              Patent Pending US 11,234,567 B2 | International Patents Applied
+              For
+            </p>
+          </div>
+          <div class="footer-bottom-right">
+            <a href="#" onclick="openTerms()">🛡️ Terms</a>
+            <span class="separator">|</span>
+            <a href="#">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="#">Terms of Service</a>
+            <span class="separator">|</span>
+            <a href="#">Cookie Policy</a>
+            <span class="separator">|</span>
+            <a href="#">Accessibility</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function open2DPreview() {
+        // Open the 2D preview server
+        window.open("http://localhost:3000", "_blank");
+      }
+
+      function showSetupInstructions() {
+        const instructions = `🚀 2D Preview Setup - EASY START:
+
+OPTION 1 - Quick Start (Windows):
+• Navigate to 2D_preview folder
+• Double-click: start-2d-preview.bat
+• Wait for both servers to start automatically
+
+OPTION 2 - Manual Setup:
+STEP 1 - Backend (Terminal 1):
+cd 2D_preview/server
+npm install && npm start
+
+STEP 2 - Frontend (Terminal 2):  
+cd 2D_preview/client
+npm install --legacy-peer-deps && npm start
+
+✅ FEATURES: All parts now load (Frames, Brakes, Saddles, etc.)
+✅ NO DATABASE: Works with JSON files automatically
+
+VERIFICATION:
+• Backend: http://localhost:5001/api/parts-simple/categories
+• Frontend: http://localhost:3000 (opens automatically)
+
+Click OK to try opening localhost:3000`;
+
+        if (confirm(instructions)) {
+          window.open("http://localhost:3000", "_blank");
+        }
+      }
+
+      function open3DPreview() {
+        // Open 3D preview server
+        window.open("http://localhost:5173", "_blank");
+      }
+
+      function openChatbot() {
+        // Open chatbot page directly
+        window.open("http://localhost:8081/chatbot", "_blank");
+      }
+
+
+
+      function openPedalPulseChallenges() {
+        // Open pedal-pulse-challenges-main
+        window.open("http://localhost:8082/", "_blank");
+      }
+
+      function openDesignResync() {
+        // Open design-resync-main
+        window.open("http://localhost:8081/", "_blank");
+      }
+
+      function openSubscription() {
+        // Open subscription page directly
+        window.open("http://localhost:8081/subscription", "_blank");
+      }
+
+      function openLogin() {
+        // Open login page directly
+        window.open("http://localhost:8081/login", "_blank");
+      }
+
+      function openSignup() {
+        // Open signup page directly
+        window.open("http://localhost:8081/signup", "_blank");
+      }
+
+      function openContact() {
+        // Open contact page directly
+        window.open("http://localhost:8081/contact", "_blank");
+      }
+
+      function openCommunity() {
+        // Open community page directly
+        window.open("http://localhost:8081/community", "_blank");
+      }
+
+      function openFAQ() {
+        // Open FAQ page directly
+        window.open("http://localhost:8081/faq", "_blank");
+      }
+
+      function openTerms() {
+        // Open terms and privacy page directly
+        window.open("http://localhost:8081/terms-privacy", "_blank");
+      }
+
+      function openMarketplace() {
+        // Open maintenance application
+        window.open("http://localhost:8083/", "_blank");
+      }
+
+      function openGoBeyondBike() {
+        // Directly open Riders Showcase
+        openRidersShowcase();
+      }
+
+      function openRidersShowcase() {
+        // Open riders showcase in arvind-cyclist-hub-main
+        window.open("http://localhost:8086/riders", "_blank");
+      }
+
+      function openBikeCondition() {
+        // Open bike condition tracker in arvind-cyclist-hub-main
+        window.open("http://localhost:8086/bike-condition", "_blank");
+      }
+
+      function openChallengesHub() {
+        // Open challenges in arvind-cyclist-hub-main
+        window.open("http://localhost:8086/challenges", "_blank");
+      }
+
+      function openAbout() {
+        // Open about page
+        window.open("http://localhost:8085/about", "_blank");
+      }
+
+      // Add event listener for the buy button in cycle animation
+      document.addEventListener('DOMContentLoaded', function() {
+        const buyDiv = document.querySelector('.cycle-animation-section .buy:not(input)');
+        const buyInput = document.querySelector('.cycle-animation-section input.buy');
+        const initialInput = document.querySelector('.cycle-animation-section input.initial');
+        
+        if (buyDiv && buyInput && initialInput) {
+          // Add click handler to the div element
+          buyDiv.addEventListener('click', function(e) {
+            // Only show message if the initial configuration is done (initial is checked)
+            // and we're clicking on the "Buy Now" part (when buy input is not checked yet)
+            if (initialInput.checked && !buyInput.checked) {
+              alert('🚴‍♂️ This is just for animation demonstration!\n\nFor actual bike customization and purchase, please use the "Build Your Ride" button in the hero section.');
+              e.preventDefault();
+              e.stopPropagation();
+              return false;
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

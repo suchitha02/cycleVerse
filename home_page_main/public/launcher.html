@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Preview Launcher</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1d29 0%, #16181f 100%);
+            color: white;
+            margin: 0;
+            padding: 40px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+        
+        .status-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        .status-running {
+            background: #2ecc71;
+        }
+        
+        .status-stopped {
+            background: #e74c3c;
+        }
+        
+        .btn {
+            background: #3498db;
+            border: none;
+            padding: 12px 24px;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #7f8c8d;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .instructions {
+            text-align: left;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚴‍♂️ 2D Preview Launcher</h1>
+        
+        <div class="status-card">
+            <h3>Server Status</h3>
+            <div id="backend-status">
+                <span class="status-indicator status-stopped"></span>
+                Backend Server (Port 5001): Checking...
+            </div>
+            <div id="frontend-status">
+                <span class="status-indicator status-stopped"></span>
+                Frontend Server (Port 3000): Checking...
+            </div>
+        </div>
+        
+        <div class="status-card">
+            <h3>Quick Actions</h3>
+            <button class="btn" onclick="checkStatus()">🔄 Refresh Status</button>
+            <button class="btn" id="launch-btn" onclick="launch2DPreview()" disabled>🚀 Launch 2D Preview</button>
+            <button class="btn" onclick="openSetupGuide()">📖 Setup Guide</button>
+        </div>
+        
+        <div class="instructions">
+            <h3>🛠️ Setup Instructions</h3>
+            <p><strong>Method 1 - Automatic (Windows):</strong></p>
+            <ol>
+                <li>Navigate to the <span class="code">2D_preview</span> folder</li>
+                <li>Double-click <span class="code">start-2d-preview.bat</span></li>
+                <li>Wait for both servers to start</li>
+                <li>Click "Launch 2D Preview" above</li>
+            </ol>
+            
+            <p><strong>Method 2 - Manual:</strong></p>
+            <ol>
+                <li><strong>Backend:</strong> Open terminal → <span class="code">cd 2D_preview/server</span> → <span class="code">npm install && npm start</span></li>
+                <li><strong>Frontend:</strong> Open another terminal → <span class="code">cd 2D_preview/client</span> → <span class="code">npm install --legacy-peer-deps && npm start</span></li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        let backendRunning = false;
+        let frontendRunning = false;
+
+        async function checkStatus() {
+            // Check backend
+            try {
+                const backendResponse = await fetch('http://localhost:5001/api/health');
+                if (backendResponse.ok) {
+                    backendRunning = true;
+                    document.getElementById('backend-status').innerHTML = 
+                        '<span class="status-indicator status-running"></span>Backend Server (Port 5001): ✅ Running';
+                } else {
+                    throw new Error('Backend not responding');
+                }
+            } catch (error) {
+                backendRunning = false;
+                document.getElementById('backend-status').innerHTML = 
+                    '<span class="status-indicator status-stopped"></span>Backend Server (Port 5001): ❌ Not Running';
+            }
+
+            // Check frontend
+            try {
+                const frontendResponse = await fetch('http://localhost:3000');
+                if (frontendResponse.ok || frontendResponse.status === 200) {
+                    frontendRunning = true;
+                    document.getElementById('frontend-status').innerHTML = 
+                        '<span class="status-indicator status-running"></span>Frontend Server (Port 3000): ✅ Running';
+                } else {
+                    throw new Error('Frontend not responding');
+                }
+            } catch (error) {
+                frontendRunning = false;
+                document.getElementById('frontend-status').innerHTML = 
+                    '<span class="status-indicator status-stopped"></span>Frontend Server (Port 3000): ❌ Not Running';
+            }
+
+            // Update launch button
+            const launchBtn = document.getElementById('launch-btn');
+            if (backendRunning && frontendRunning) {
+                launchBtn.disabled = false;
+                launchBtn.textContent = '🚀 Launch 2D Preview';
+            } else {
+                launchBtn.disabled = true;
+                launchBtn.textContent = '⚠️ Servers Required';
+            }
+        }
+
+        function launch2DPreview() {
+            if (backendRunning && frontendRunning) {
+                window.open('http://localhost:3000', '_blank');
+            } else {
+                alert('Please start both servers first!');
+            }
+        }
+
+        function openSetupGuide() {
+            const guide = `🚀 2D Preview Setup Guide
+
+QUICK START (Windows):
+1. Open File Explorer
+2. Navigate to the 2D_preview folder
+3. Double-click: start-2d-preview.bat
+4. Wait for both terminal windows to show "running"
+5. Come back here and click "Refresh Status"
+6. Click "Launch 2D Preview"
+
+MANUAL SETUP:
+Terminal 1 (Backend):
+cd 2D_preview/server
+npm install
+npm start
+
+Terminal 2 (Frontend):
+cd 2D_preview/client
+npm install --legacy-peer-deps
+npm start
+
+The frontend will automatically open at http://localhost:3000`;
+            
+            alert(guide);
+        }
+
+        // Check status on page load
+        checkStatus();
+        
+        // Auto-refresh every 5 seconds
+        setInterval(checkStatus, 5000);
+    </script>
+</body>
+</html>

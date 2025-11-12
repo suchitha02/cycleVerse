@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Bike Customizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1d29 0%, #16181f 100%);
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .customizer-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .header {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .canvas-area {
+            flex: 1;
+            position: relative;
+            background: radial-gradient(circle at center, #2c3e50 0%, #1a1d29 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .bike-canvas {
+            width: 600px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bike-frame {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 200px;
+        }
+
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .category h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .part-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .part-item:hover {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .part-item.selected {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.2);
+        }
+
+        .part-preview {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .part-name {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .bike-part {
+            position: absolute;
+            transition: all 0.3s ease;
+        }
+
+        .frame-part {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 150px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150"><path d="M50 100 L100 50 L200 50 L250 100" stroke="%23ffffff" stroke-width="3" fill="none" opacity="0.8"/><path d="M100 50 L150 20" stroke="%23ffffff" stroke-width="3" fill="none" opacity="0.8"/><path d="M140 20 L160 20" stroke="%23ffffff" stroke-width="3" fill="none" opacity="0.8"/></svg>') center/contain no-repeat;
+        }
+
+        .wheel-front {
+            top: 60%;
+            left: 20%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .wheel-back {
+            top: 60%;
+            right: 20%;
+            transform: translate(50%, -50%);
+            width: 80px;
+            height: 80px;
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+        }
+
+        .saddle-part {
+            top: 30%;
+            left: 65%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+        }
+
+        .handlebar-part {
+            top: 25%;
+            left: 35%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 4px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <h2>Loading 2D Bike Customizer...</h2>
+        <p>Initializing components...</p>
+    </div>
+
+    <div class="customizer-container" id="customizer" style="display: none;">
+        <div class="sidebar">
+            <h2 style="color: #3498db; margin-bottom: 30px;">🚴‍♂️ Bike Customizer</h2>
+            
+            <div class="category">
+                <h3>🚲 Frames</h3>
+                <div class="parts-grid">
+                    <div class="part-item selected" onclick="selectPart('frame', 'mountain')">
+                        <div class="part-preview">🏔️</div>
+                        <div class="part-name">Mountain</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('frame', 'road')">
+                        <div class="part-preview">🏁</div>
+                        <div class="part-name">Road</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('frame', 'hybrid')">
+                        <div class="part-preview">🌟</div>
+                        <div class="part-name">Hybrid</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('frame', 'electric')">
+                        <div class="part-preview">⚡</div>
+                        <div class="part-name">Electric</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h3>🛞 Wheels</h3>
+                <div class="parts-grid">
+                    <div class="part-item selected" onclick="selectPart('wheels', 'standard')">
+                        <div class="part-preview">⭕</div>
+                        <div class="part-name">Standard</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('wheels', 'sport')">
+                        <div class="part-preview">🎯</div>
+                        <div class="part-name">Sport</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('wheels', 'offroad')">
+                        <div class="part-preview">🌄</div>
+                        <div class="part-name">Off-road</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('wheels', 'racing')">
+                        <div class="part-preview">🏎️</div>
+                        <div class="part-name">Racing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h3>🪑 Saddles</h3>
+                <div class="parts-grid">
+                    <div class="part-item selected" onclick="selectPart('saddle', 'comfort')">
+                        <div class="part-preview">🛋️</div>
+                        <div class="part-name">Comfort</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('saddle', 'sport')">
+                        <div class="part-preview">🏃</div>
+                        <div class="part-name">Sport</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('saddle', 'racing')">
+                        <div class="part-preview">🏁</div>
+                        <div class="part-name">Racing</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('saddle', 'touring')">
+                        <div class="part-preview">🗺️</div>
+                        <div class="part-name">Touring</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h3>🚴 Handlebars</h3>
+                <div class="parts-grid">
+                    <div class="part-item selected" onclick="selectPart('handlebar', 'straight')">
+                        <div class="part-preview">➖</div>
+                        <div class="part-name">Straight</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('handlebar', 'drop')">
+                        <div class="part-preview">🌙</div>
+                        <div class="part-name">Drop</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('handlebar', 'riser')">
+                        <div class="part-preview">📈</div>
+                        <div class="part-name">Riser</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('handlebar', 'bullhorn')">
+                        <div class="part-preview">🐂</div>
+                        <div class="part-name">Bullhorn</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-area">
+            <div class="header">
+                <h1>2D Bike Customizer</h1>
+                <p>Click on parts to customize your bike</p>
+                <button class="close-btn" onclick="closePage()">✕ Close</button>
+            </div>
+            
+            <div class="canvas-area">
+                <div class="bike-canvas">
+                    <div class="bike-part frame-part" id="frame"></div>
+                    <div class="bike-part wheel-front" id="wheel-front"></div>
+                    <div class="bike-part wheel-back" id="wheel-back"></div>
+                    <div class="bike-part saddle-part" id="saddle"></div>
+                    <div class="bike-part handlebar-part" id="handlebar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulate loading
+        setTimeout(() => {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('customizer').style.display = 'flex';
+        }, 2000);
+
+        let selectedParts = {
+            frame: 'mountain',
+            wheels: 'standard',
+            saddle: 'comfort',
+            handlebar: 'straight'
+        };
+
+        function selectPart(category, type) {
+            // Remove previous selection
+            document.querySelectorAll(`.category h3:contains("${category}") + .parts-grid .part-item`).forEach(item => {
+                item.classList.remove('selected');
+            });
+
+            // Add selection to clicked item
+            event.target.closest('.part-item').classList.add('selected');
+            
+            // Update selected parts
+            selectedParts[category] = type;
+            
+            // Update bike visualization
+            updateBikeVisualization(category, type);
+            
+            // Add animation effect
+            const part = document.getElementById(category === 'wheels' ? 'wheel-front' : category);
+            if (part) {
+                part.style.transform += ' scale(1.1)';
+                setTimeout(() => {
+                    part.style.transform = part.style.transform.replace(' scale(1.1)', '');
+                }, 300);
+            }
+        }
+
+        function updateBikeVisualization(category, type) {
+            const colors = {
+                mountain: '#e74c3c',
+                road: '#3498db', 
+                hybrid: '#2ecc71',
+                electric: '#f39c12',
+                standard: '#95a5a6',
+                sport: '#e67e22',
+                offroad: '#8b4513',
+                racing: '#ff1744',
+                comfort: '#9b59b6',
+                straight: '#34495e',
+                drop: '#16a085',
+                riser: '#27ae60',
+                bullhorn: '#d35400'
+            };
+
+            const color = colors[type] || '#ffffff';
+            
+            if (category === 'frame') {
+                document.getElementById('frame').style.filter = `hue-rotate(${getHueRotation(color)}deg)`;
+            } else if (category === 'wheels') {
+                document.getElementById('wheel-front').style.borderColor = color;
+                document.getElementById('wheel-back').style.borderColor = color;
+            } else if (category === 'saddle') {
+                document.getElementById('saddle').style.backgroundColor = color;
+            } else if (category === 'handlebar') {
+                document.getElementById('handlebar').style.backgroundColor = color;
+            }
+        }
+
+        function getHueRotation(color) {
+            const hues = {
+                '#e74c3c': 0,
+                '#3498db': 210,
+                '#2ecc71': 120,
+                '#f39c12': 35
+            };
+            return hues[color] || 0;
+        }
+
+        function closePage() {
+            if (window.parent !== window) {
+                // If in iframe, send message to parent
+                window.parent.postMessage('close2DPreview', '*');
+            } else {
+                // If in new tab, close it
+                window.close();
+            }
+        }
+
+        // Initialize with default selections
+        updateBikeVisualization('frame', 'mountain');
+        updateBikeVisualization('wheels', 'standard');
+        updateBikeVisualization('saddle', 'comfort');
+        updateBikeVisualization('handlebar', 'straight');
+    </script>
+</body>
+</html>

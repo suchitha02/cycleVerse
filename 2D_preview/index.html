@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Bike Customizer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1d29 0%, #16181f 100%);
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header h1 {
+            color: #3498db;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .customizer-container {
+            display: flex;
+            height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            width: 300px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            overflow-y: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, #2c3e50 0%, #1a1d29 100%);
+        }
+
+        .bike-canvas {
+            width: 600px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category {
+            margin-bottom: 30px;
+        }
+
+        .category h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .parts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .part-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .part-item:hover {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .part-item.selected {
+            border-color: #3498db;
+            background: rgba(52, 152, 219, 0.2);
+        }
+
+        .part-preview {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .part-name {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .bike-svg {
+            width: 500px;
+            height: 300px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .selection-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .selection-info h4 {
+            color: #3498db;
+            margin-bottom: 10px;
+        }
+
+        .selection-info div {
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚴‍♂️ 2D Bike Customizer</h1>
+        <p>Design your perfect bike with real-time preview</p>
+        <button class="close-btn" onclick="window.close()">✕ Close</button>
+    </div>
+
+    <div class="customizer-container">
+        <div class="sidebar">
+            <div class="category">
+                <h3>🚲 Frames</h3>
+                <div class="parts-grid">
+                    <div class="part-item selected" onclick="selectPart('frame', 'mountain', '#e74c3c')">
+                        <div class="part-preview">🏔️</div>
+                        <div class="part-name">Mountain</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('frame', 'road', '#3498db')">
+                        <div class="part-preview">🏁</div>
+                        <div class="part-name">Road</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('frame', 'hybrid', '#2ecc71')">
+                        <div class="part-preview">🌟</div>
+                        <div class="part-name">Hybrid</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('frame', 'electric', '#f39c12')">
+                        <div class="part-preview">⚡</div>
+                        <div class="part-name">Electric</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h3>🛞 Wheels</h3>
+                <div class="parts-grid">
+                    <div class="part-item selected" onclick="selectPart('wheels', 'standard', '#95a5a6')">
+                        <div class="part-preview">⭕</div>
+                        <div class="part-name">Standard</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('wheels', 'sport', '#e67e22')">
+                        <div class="part-preview">🎯</div>
+                        <div class="part-name">Sport</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('wheels', 'offroad', '#8b4513')">
+                        <div class="part-preview">🌄</div>
+                        <div class="part-name">Off-road</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('wheels', 'racing', '#ff1744')">
+                        <div class="part-preview">🏎️</div>
+                        <div class="part-name">Racing</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h3>🪑 Saddles</h3>
+                <div class="parts-grid">
+                    <div class="part-item selected" onclick="selectPart('saddle', 'comfort', '#9b59b6')">
+                        <div class="part-preview">🛋️</div>
+                        <div class="part-name">Comfort</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('saddle', 'sport', '#e74c3c')">
+                        <div class="part-preview">🏃</div>
+                        <div class="part-name">Sport</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('saddle', 'racing', '#3498db')">
+                        <div class="part-preview">🏁</div>
+                        <div class="part-name">Racing</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('saddle', 'touring', '#2ecc71')">
+                        <div class="part-preview">🗺️</div>
+                        <div class="part-name">Touring</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="category">
+                <h3>🚴 Handlebars</h3>
+                <div class="parts-grid">
+                    <div class="part-item selected" onclick="selectPart('handlebar', 'straight', '#34495e')">
+                        <div class="part-preview">➖</div>
+                        <div class="part-name">Straight</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('handlebar', 'drop', '#16a085')">
+                        <div class="part-preview">🌙</div>
+                        <div class="part-name">Drop</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('handlebar', 'riser', '#27ae60')">
+                        <div class="part-preview">📈</div>
+                        <div class="part-name">Riser</div>
+                    </div>
+                    <div class="part-item" onclick="selectPart('handlebar', 'bullhorn', '#d35400')">
+                        <div class="part-preview">🐂</div>
+                        <div class="part-name">Bullhorn</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-area">
+            <div class="bike-canvas">
+                <svg class="bike-svg" viewBox="0 0 500 300">
+                    <!-- Frame -->
+                    <path id="frame" d="M100 180 L150 120 L350 120 L400 180" stroke="#e74c3c" stroke-width="6" fill="none" opacity="0.9"/>
+                    <path id="frame2" d="M150 120 L225 60" stroke="#e74c3c" stroke-width="6" fill="none" opacity="0.9"/>
+                    <path id="frame3" d="M150 120 L150 160" stroke="#e74c3c" stroke-width="6" fill="none" opacity="0.9"/>
+                    
+                    <!-- Handlebars -->
+                    <path id="handlebar" d="M215 60 L235 60" stroke="#34495e" stroke-width="8" fill="none" opacity="0.9"/>
+                    
+                    <!-- Saddle -->
+                    <ellipse id="saddle" cx="325" cy="110" rx="30" ry="10" fill="#9b59b6" opacity="0.9"/>
+                    
+                    <!-- Wheels -->
+                    <circle id="wheel-front" cx="100" cy="180" r="45" stroke="#95a5a6" stroke-width="6" fill="none" opacity="0.9"/>
+                    <circle id="wheel-back" cx="400" cy="180" r="45" stroke="#95a5a6" stroke-width="6" fill="none" opacity="0.9"/>
+                    
+                    <!-- Wheel spokes -->
+                    <g id="spokes-front" stroke="#95a5a6" stroke-width="2" opacity="0.6">
+                        <line x1="100" y1="135" x2="100" y2="225"/>
+                        <line x1="55" y1="180" x2="145" y2="180"/>
+                    </g>
+                    <g id="spokes-back" stroke="#95a5a6" stroke-width="2" opacity="0.6">
+                        <line x1="400" y1="135" x2="400" y2="225"/>
+                        <line x1="355" y1="180" x2="445" y2="180"/>
+                    </g>
+                </svg>
+
+                <div class="selection-info">
+                    <h4>Current Selection</h4>
+                    <div><strong>Frame:</strong> <span id="selected-frame">Mountain</span></div>
+                    <div><strong>Wheels:</strong> <span id="selected-wheels">Standard</span></div>
+                    <div><strong>Saddle:</strong> <span id="selected-saddle">Comfort</span></div>
+                    <div><strong>Handlebar:</strong> <span id="selected-handlebar">Straight</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedParts = {
+            frame: 'mountain',
+            wheels: 'standard', 
+            saddle: 'comfort',
+            handlebar: 'straight'
+        };
+
+        function selectPart(category, type, color) {
+            // Remove previous selection in category
+            const categoryElement = event.target.closest('.category');
+            categoryElement.querySelectorAll('.part-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            
+            // Add selection to clicked item
+            event.target.closest('.part-item').classList.add('selected');
+            
+            // Update selected parts
+            selectedParts[category] = type;
+            
+            // Update bike visualization
+            updateBikeVisualization(category, color);
+            
+            // Update selection display
+            document.getElementById(`selected-${category}`).textContent = type.charAt(0).toUpperCase() + type.slice(1);
+        }
+
+        function updateBikeVisualization(category, color) {
+            if (category === 'frame') {
+                document.getElementById('frame').setAttribute('stroke', color);
+                document.getElementById('frame2').setAttribute('stroke', color);
+                document.getElementById('frame3').setAttribute('stroke', color);
+            } else if (category === 'wheels') {
+                document.getElementById('wheel-front').setAttribute('stroke', color);
+                document.getElementById('wheel-back').setAttribute('stroke', color);
+                document.getElementById('spokes-front').setAttribute('stroke', color);
+                document.getElementById('spokes-back').setAttribute('stroke', color);
+            } else if (category === 'saddle') {
+                document.getElementById('saddle').setAttribute('fill', color);
+            } else if (category === 'handlebar') {
+                document.getElementById('handlebar').setAttribute('stroke', color);
+            }
+        }
+    </script>
+</body>
+</html>
