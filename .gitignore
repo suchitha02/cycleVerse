@@ -73,3 +73,10 @@ coverage/
 *.bak
 *.orig
 .eslintcache
+
+# Large 3D model files
+*.glb
+*.gltf
+*.fbx
+*.obj
+*.blend
